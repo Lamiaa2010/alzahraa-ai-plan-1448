@@ -317,34 +317,37 @@ ul.exp li::before{content:""; flex:none; width:10px; height:10px; border-radius:
 #presModal{display:none; position:fixed; inset:0; background:rgba(8,28,38,.9); z-index:60;
   align-items:center; justify-content:center; padding:12px}
 .pstage{width:min(880px,100%); height:min(560px,92vh); position:relative; border-radius:24px; overflow:hidden;
-  box-shadow:0 18px 50px rgba(0,0,0,.5); display:flex; flex-direction:column}
-.pstage.ev3{background:linear-gradient(135deg,#2b3a42,#0e1f26)}
-.pstage.spk{background:linear-gradient(135deg,#1e88e5,#0d3c78)}
+  box-shadow:0 18px 50px rgba(0,0,0,.5); display:flex; flex-direction:column;
+  background:linear-gradient(160deg,#EAF3FF,#FFF6E5)}
+.pstage::before{content:''; position:absolute; top:0; left:0; right:0; height:8px; z-index:1;
+  background:linear-gradient(90deg,#0E8A7B,#3FA7F5,#7C5CFF,#FF6B5B,#F5A623)}
+.pstage.ev3{--acc:#FF6B5B}
+.pstage.spk{--acc:#1677FF}
 .pslide{flex:1; display:none; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; padding:26px 60px; color:#fff}
+  text-align:center; padding:26px 60px; color:#33314E}
 .pslide.on{display:flex; animation:pslidein .3s ease}
 @keyframes pslidein{from{opacity:0; transform:translateX(-14px)}to{opacity:1; transform:none}}
-.pslide .pkick{font-size:14px; font-weight:900; color:#ffd54f; letter-spacing:1px}
-.pslide h2{font-size:32px; font-weight:900; margin-top:10px; line-height:1.7; text-shadow:0 2px 8px rgba(0,0,0,.35)}
-.pslide img.pbot{height:130px; margin-top:14px; filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
-.pslide .ptxt{font-size:21px; font-weight:800; line-height:2; background:rgba(255,255,255,.12);
-  border:1.5px solid rgba(255,255,255,.25); border-radius:18px; padding:18px 26px; max-width:640px}
-.pslide ul.pobj{list-style:none; margin-top:8px; display:flex; flex-direction:column; gap:10px; max-width:640px}
-.pslide ul.pobj li{font-size:18px; font-weight:800; line-height:1.8; background:rgba(255,255,255,.12);
-  border:1.5px solid rgba(255,255,255,.25); border-radius:14px; padding:10px 18px}
-.pslide .pquizcta{margin-top:10px; background:linear-gradient(135deg,#ffb300,#e0472f); color:#fff; border:none;
+.pslide .pkick{font-size:15px; font-weight:900; color:#fff; background:var(--acc); border-radius:99px; padding:8px 22px}
+.pslide h2{font-size:32px; font-weight:900; margin-top:12px; line-height:1.7; color:#33314E}
+.pslide img.pbot{height:130px; margin-top:14px; filter:drop-shadow(0 6px 10px rgba(90,60,20,.18))}
+.pslide .ptxt{font-size:21px; font-weight:800; line-height:2; background:#fff; color:#4A4768;
+  border:1.5px solid #F0E6D8; border-radius:18px; padding:18px 26px; max-width:640px; box-shadow:0 6px 18px rgba(90,60,20,.10)}
+.pslide ul.pobj{list-style:none; margin-top:10px; display:flex; flex-direction:column; gap:10px; max-width:640px}
+.pslide ul.pobj li{font-size:18px; font-weight:800; line-height:1.8; background:#fff; color:#4A4768;
+  border:1.5px solid #F0E6D8; border-radius:14px; padding:10px 18px; box-shadow:0 4px 12px rgba(90,60,20,.08)}
+.pslide .pquizcta{margin-top:10px; background:linear-gradient(135deg,#1677FF,#E0359B); color:#fff; border:none;
   border-radius:99px; padding:14px 34px; font-family:inherit; font-size:19px; font-weight:900; cursor:pointer;
-  box-shadow:0 6px 18px rgba(224,71,47,.5)}
+  box-shadow:0 6px 18px rgba(120,60,200,.35)}
 .pnav{position:absolute; bottom:14px; left:0; right:0; display:flex; align-items:center; justify-content:center; gap:14px}
-.pnav button{width:46px; height:46px; border-radius:50%; border:none; cursor:pointer; font-size:19px; font-weight:900;
-  background:rgba(255,255,255,.9); color:#0e1f26; box-shadow:0 3px 8px rgba(0,0,0,.3)}
-.pnav button:disabled{opacity:.3; cursor:default}
-.pcount{color:#fff; font-size:14px; font-weight:900; min-width:56px; text-align:center}
-.pclose{position:absolute; top:12px; left:12px; z-index:2; width:40px; height:40px; border-radius:50%; border:none;
-  background:rgba(255,255,255,.16); color:#fff; font-size:18px; cursor:pointer}
-.pdots{position:absolute; top:18px; left:0; right:0; display:flex; justify-content:center; gap:6px}
-.pdots span{width:26px; height:5px; border-radius:99px; background:rgba(255,255,255,.3)}
-.pdots span.cur{background:#ffd54f}
+.pnav button{width:46px; height:46px; border-radius:50%; border:1.5px solid #F0E6D8; cursor:pointer; font-size:19px; font-weight:900;
+  background:#fff; color:#33314E; box-shadow:0 3px 8px rgba(90,60,20,.12)}
+.pnav button:disabled{opacity:.35; cursor:default}
+.pcount{color:#7A7699; font-size:14px; font-weight:900; min-width:56px; text-align:center}
+.pclose{position:absolute; top:16px; left:12px; z-index:2; width:40px; height:40px; border-radius:50%; border:1.5px solid #F0E6D8;
+  background:#fff; color:#7A7699; font-size:18px; cursor:pointer}
+.pdots{position:absolute; top:22px; left:0; right:0; display:flex; justify-content:center; gap:6px}
+.pdots span{width:26px; height:5px; border-radius:99px; background:#DDDDE8}
+.pdots span.cur{background:var(--acc)}
 .deck.wk{border-top-color:var(--purple)}
 @media (max-width:560px){ .pslide{padding:20px 20px} .pslide h2{font-size:22px} .pslide .ptxt{font-size:16px} }
 @media print{
@@ -382,7 +385,7 @@ ul.exp li::before{content:""; flex:none; width:10px; height:10px; border-radius:
 
   <div id="overview">
     <div class="term-switch">
-      <button class="termbtn on" id="term1" onclick="setTerm(1)">الفصل الدراسي الأول<small>1448هـ</small></button>
+      <button class="termbtn on" id="term1" onclick="setTerm(1)">الفصل الدراسي الأول</button>
       <button class="termbtn" id="term2" onclick="setTerm(2)">الفصل الدراسي الثاني<small>قريبًا 🔜</small></button>
     </div>
     <div id="term2soon">
